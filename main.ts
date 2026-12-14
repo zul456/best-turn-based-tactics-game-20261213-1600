@@ -1,3 +1,11 @@
+// Emberfall Tactics — entrypoint for the make.fun turn-based tactics entry.
+// This file packages the Emberfall Tactics game for judging: it copies the static
+// game/ folder and screenshots/ beside it into the output directory and writes
+// dossier.json (the summary the judge reads) via the vendored make.fun library.
+// The game itself lives under game/ (game/index.html and its ES modules, loaded
+// offline in a desktop browser with no network requests); this entrypoint does
+// not run the game, it only hands it in.
+//
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -38,6 +46,7 @@ const caps: DossierCaps = {
   game_max_bytes: 50331648,
   game_path_max_bytes: 1000,
 };
+console.log(`Emberfall Tactics: building dossier.json for the tactics entry in ${out} (game/ + screenshots/ copied, caps applied).`);
 try {
   writeFileSync(
     join(out, 'dossier.json'),
